@@ -48,7 +48,9 @@ class Atm {
     public void withdrawMoney() {
         System.out.println("Enter Amount to Withdraw:");
         float amount = sc.nextFloat();
-        if (amount > Balance) {
+        if (amount <= 0) {
+            System.out.println("Enter an amount above 0");
+        } else if (amount > Balance) {
             System.out.println("Insufficient Balance");
         } else {
             Balance -= amount;
@@ -59,6 +61,10 @@ class Atm {
     public void depositMoney() {
         System.out.println("Enter the Amount:");
         float amount = sc.nextFloat();
+        if (amount <= 0) {
+            System.out.println("Enter an amount above 0");
+            return;
+        }
         Balance += amount;
         System.out.println("Money Deposit Successful");
     }
